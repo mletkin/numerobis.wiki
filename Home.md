@@ -19,5 +19,27 @@ The drawback is a constructor that's virtually unreadable. Check out '''javax.ws
 
 There is no single standard pattern for the design of builders. The builder generator provides one
 possible design with some variations. You might want to generate a separate Builder class that looks like this:
-  
-    
+```
+public class PersonBuilder {
+    private Person product;
+
+    public PersonBuilder() {
+        product = new Person();
+    }
+
+    public PersonBuilder withFirstName(String firstName) {
+        product.firstName = firstName;
+        return this;
+    }
+
+    public PersonBuilder withLastName(String lastName) {
+        product.lastName = lastName;
+        return this;
+    }
+
+    public Person build() {
+        return product;
+    }
+}
+
+```
