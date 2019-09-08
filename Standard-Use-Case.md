@@ -1,5 +1,3 @@
-# Standard Use Case
-
 Suppose you have a java class like this:
 ```
 class Person {
