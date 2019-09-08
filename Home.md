@@ -41,5 +41,24 @@ public class PersonBuilder {
         return product;
     }
 }
-
 ```
+The Builder has several parts:
+1. A constructor that creates a builder
+2. A field `product` to hold the instance the builder shall produce 
+3. A mutator function that changes the content of a single field
+4. A build method that returns the object created and configured
+
+A typical use for th builder looks like this:
+```
+Person pysicist = new PersonBuilder() //
+    .withFirstName("Albert") //
+    .withLastName("Einstein") //
+    .build();
+```
+This builder implementation has several properties
+* The productclass (`Person`) does not need a monster constructor
+* The mutator methods can be chained in a fluent like manner
+* The build method can be used to perform validation
+
+The builder method can be called several times and will always return the same object.  
+  
